@@ -15,14 +15,6 @@ public interface GuiGraphicsExtensions {
 
   int getTooltipTopYPosition();
 
-  void setMouseX(int mouseX);
-
-  int getMouseX();
-
-  void setMouseY(int mouseY);
-
-  int getMouseY();
-
   @Nullable Runnable getDeferredTooltip();
 
   void setDeferredTooltip(@Nullable Runnable deferredTooltip);

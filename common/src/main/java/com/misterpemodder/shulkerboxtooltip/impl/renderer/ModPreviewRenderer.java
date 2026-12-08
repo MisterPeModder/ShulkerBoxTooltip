@@ -7,7 +7,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -83,7 +83,7 @@ public class ModPreviewRenderer extends BasePreviewRenderer {
     int columns = Math.min(maxColumns, invSize);
     int rows = (int) Math.ceil(invSize / (double) maxColumns);
 
-    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.getTexture(), x, y, padding + (columns * slotSize),
+    graphics.blitSprite(GuiPipeline.TEXTURED, this.getTexture(), x, y, padding + (columns * slotSize),
         padding + (rows * slotSize), this.getColor());
   }
 
@@ -157,14 +157,14 @@ public class ModPreviewRenderer extends BasePreviewRenderer {
     int sy = this.slotYOffset + y + this.slotHeight * (slot / maxRowSize);
 
     if (isHighlighted) {
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, sx - 4, sy - 4, 24, 24);
+      graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, sx - 4, sy - 4, 24, 24);
     }
 
     if (!stack.isEmpty())
       this.drawItem(stack, sx, sy, graphics, font, shortItemCount);
 
     if (isHighlighted) {
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, sx - 4, sy - 4, 24, 24);
+      graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, sx - 4, sy - 4, 24, 24);
     }
   }
 }

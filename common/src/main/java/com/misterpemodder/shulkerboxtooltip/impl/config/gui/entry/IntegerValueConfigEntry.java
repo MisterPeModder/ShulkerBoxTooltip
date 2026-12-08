@@ -59,7 +59,7 @@ public final class IntegerValueConfigEntry<C> extends ValueConfigEntry<C, Intege
   }
 
   @Override
-  public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float delta) {
+  public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
     int x = this.getContentX();
     int y = this.getContentY();
     int right = this.getContentRight();
@@ -95,8 +95,8 @@ public final class IntegerValueConfigEntry<C> extends ValueConfigEntry<C, Intege
       this.inputField.setY(y + 1);
     }
 
-    this.inputField.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.resetButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.undoButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    this.inputField.extractRenderState(guiGraphics);
+    this.resetButton.extractRenderState(guiGraphics);
+    this.undoButton.extractRenderState(guiGraphics);
   }
 }

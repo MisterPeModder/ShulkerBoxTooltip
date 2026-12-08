@@ -34,7 +34,7 @@ public final class EnumValueConfigEntry<C, E extends Enum<E>> extends ValueConfi
   }
 
   @Override
-  public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float delta) {
+  public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
     int x = this.getContentX();
     int y = this.getContentY();
     this.renderLabel(guiGraphics);
@@ -60,8 +60,8 @@ public final class EnumValueConfigEntry<C, E extends Enum<E>> extends ValueConfi
       this.valueButton.setY(y);
     }
 
-    this.valueButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.resetButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.undoButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    this.valueButton.extractRenderState(guiGraphics);
+    this.resetButton.extractRenderState(guiGraphics);
+    this.undoButton.extractRenderState(guiGraphics);
   }
 }

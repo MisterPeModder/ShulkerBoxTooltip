@@ -17,14 +17,4 @@ public class ScreenMixin {
     EnderChestScreenDetector.INSTANCE.onScreenClose((Screen) (Object) this);
   }
 
-  /**
-   * Makes the current mouse position available via extensions to the GuiGraphicsExtractor instance.
-   */
-  @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"), method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
-  private void captureMousePosition(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-    GuiGraphicsExtensions extensions = (GuiGraphicsExtensions) graphics;
-    extensions.setMouseY(mouseY);
-    extensions.setMouseX(mouseX);
-  }
-
 }

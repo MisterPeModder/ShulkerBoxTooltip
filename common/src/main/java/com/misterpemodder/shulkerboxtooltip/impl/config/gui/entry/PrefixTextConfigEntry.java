@@ -30,11 +30,11 @@ public final class PrefixTextConfigEntry extends ConfigEntry {
   }
 
   @Override
-  public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float delta) {
+  public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
     this.textWidget.setX(this.getContentX());
     this.textWidget.setY(this.getContentY());
     this.textWidget.setMaxWidth(this.getContentWidth());
-    this.textWidget.extractWidgetRenderState(guiGraphics, mouseX, mouseY, delta);
+    this.textWidget.extractWidgetRenderState(guiGraphics);
   }
 
   @NotNull

@@ -38,17 +38,15 @@ public final class ConfigCategoryTab<C> extends GridLayoutTab {
   private TabButton tabButton;
 
   public ConfigCategoryTab(ConfigScreen<C> screen, CategoryConfigNode<C> category, C config) {
-    super(category.getTitle());
-
     GridLayout.RowHelper helper = this.layout.rowSpacing(8).createRowHelper(1);
 
     this.screen = screen;
     this.category = category;
     this.config = config;
 
-    this.titleChanged = this.getTabTitle().copy().withStyle(ChatFormatting.ITALIC);
-    this.titleError = this.getTabTitle().copy().withStyle(ChatFormatting.RED);
-    this.titleErrorChanged = this.getTabTitle().copy().withStyle(ChatFormatting.ITALIC, ChatFormatting.RED);
+    this.titleChanged = category.getTitle().copy().withStyle(ChatFormatting.ITALIC);
+    this.titleError = category.getTitle().copy().withStyle(ChatFormatting.RED);
+    this.titleErrorChanged = category.getTitle().copy().withStyle(ChatFormatting.ITALIC, ChatFormatting.RED);
 
     List<ConfigEntry> entries = new ArrayList<>();
 
@@ -128,7 +126,7 @@ public final class ConfigCategoryTab<C> extends GridLayoutTab {
     if (hasError) {
       newTitle = hasChanged ? this.titleErrorChanged : this.titleError;
     } else {
-      newTitle = hasChanged ? this.titleChanged : this.getTabTitle();
+      newTitle = hasChanged ? this.titleChanged : this.category.getTitle();
     }
     tabButton.setMessage(newTitle);
     this.list.refreshEntries();

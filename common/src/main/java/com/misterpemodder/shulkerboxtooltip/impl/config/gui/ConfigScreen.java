@@ -6,6 +6,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.TabButton;
 import net.minecraft.client.gui.components.tabs.MenuTabBar;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 
@@ -79,7 +79,7 @@ public final class ConfigScreen<C> extends Screen {
     this.tabs = new ArrayList<>();
     for (var category : this.root.getCategories()) {
       var tab = new ConfigCategoryTab<>(this, category, this.config);
-      tabNavigationBarBuilder.addTabs(tab);
+      tabNavigationBarBuilder.addTab(category.getTitle(), tab);
       this.tabs.add(tab);
     }
     this.tabNavigationBar = tabNavigationBarBuilder.build();
@@ -114,10 +114,10 @@ public final class ConfigScreen<C> extends Screen {
   }
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-    super.extractRenderState(guiGraphics, i, j, f);
-    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, Screen.FOOTER_SEPARATOR, 0, this.height - this.getFooterHeight() - 2,
-        0.0F, 0.0F, this.width, 2, 32, 2);
+  public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+    super.extractRenderState(guiGraphics);
+    guiGraphics.blit(GuiPipeline.TEXTURED, Screen.FOOTER_SEPARATOR, 0, this.height - this.getFooterHeight() - 2, 0.0F,
+        0.0F, this.width, 2, 32, 2);
   }
 
   @Override

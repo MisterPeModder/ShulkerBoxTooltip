@@ -20,21 +20,23 @@ public final class ConfigEntryList extends ContainerObjectSelectionList<ConfigEn
   }
 
   @Override
-  public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-    super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, delta);
+  public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+    super.extractWidgetRenderState(guiGraphics);
     var entry = this.getHovered();
     if (entry != null) {
       if (entry instanceof ValueConfigEntry<?, ?, ?> valueEntry) {
         if (valueEntry.resetButton.isHovered()) {
-          guiGraphics.setTooltipForNextFrame(ValueConfigEntry.RESET_BUTTON_TOOLTIP, mouseX, mouseY);
+          guiGraphics.setTooltipForNextFrame(ValueConfigEntry.RESET_BUTTON_TOOLTIP, guiGraphics.mouseX(),
+              guiGraphics.mouseY());
           return;
         } else if (valueEntry.undoButton.isHovered()) {
-          guiGraphics.setTooltipForNextFrame(ValueConfigEntry.UNDO_BUTTON_TOOLTIP, mouseX, mouseY);
+          guiGraphics.setTooltipForNextFrame(ValueConfigEntry.UNDO_BUTTON_TOOLTIP, guiGraphics.mouseX(),
+              guiGraphics.mouseY());
           return;
         }
       }
       if (entry.getTooltip() != null) {
-        guiGraphics.setTooltipForNextFrame(entry.getTooltip(), mouseX, mouseY);
+        guiGraphics.setTooltipForNextFrame(entry.getTooltip(), guiGraphics.mouseX(), guiGraphics.mouseY());
       }
     }
   }

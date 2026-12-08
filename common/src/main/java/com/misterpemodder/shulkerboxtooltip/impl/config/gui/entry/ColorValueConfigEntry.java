@@ -76,7 +76,7 @@ public final class ColorValueConfigEntry<C> extends ValueConfigEntry<C, ColorKey
   }
 
   @Override
-  public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float delta) {
+  public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
     int x = this.getContentX();
     int y = this.getContentY();
     this.renderLabel(guiGraphics);
@@ -108,9 +108,9 @@ public final class ColorValueConfigEntry<C> extends ValueConfigEntry<C, ColorKey
       this.colorWidget.setY(y + 1);
     }
 
-    this.colorWidget.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.inputField.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.resetButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-    this.undoButton.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    this.colorWidget.extractRenderState(guiGraphics);
+    this.inputField.extractRenderState(guiGraphics);
+    this.resetButton.extractRenderState(guiGraphics);
+    this.undoButton.extractRenderState(guiGraphics);
   }
 }

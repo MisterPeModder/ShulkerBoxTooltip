@@ -3,10 +3,10 @@ package com.misterpemodder.shulkerboxtooltip.impl.config.gui;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -29,11 +29,11 @@ public class ColorWidget extends AbstractWidget {
   }
 
   @Override
-  protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+  protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
     if (!this.visible)
       return;
     Identifier Identifier = SPRITES.get(this.isActive(), this.neighbor.isFocused());
-    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier, this.getX(), this.getY(), this.getWidth(),
+    guiGraphics.blitSprite(GuiPipeline.TEXTURED, Identifier, this.getX(), this.getY(), this.getWidth(),
         this.getHeight());
     guiGraphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.getWidth() - 1,
         this.getY() + this.getHeight() - 1, 0xFF000000 | this.colorSupplier.getAsInt());

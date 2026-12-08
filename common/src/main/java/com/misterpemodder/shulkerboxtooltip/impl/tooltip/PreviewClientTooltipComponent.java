@@ -47,8 +47,8 @@ public class PreviewClientTooltipComponent implements ClientTooltipComponent {
   public void extractImage(@NotNull Font font, int x, int y, int totalWidth, int totalHeight,
       @NotNull GuiGraphicsExtractor graphics) {
     var extendedGraphics = (GuiGraphicsExtensions) graphics;
-    int mouseX = extendedGraphics.getMouseX();
-    int mouseY = extendedGraphics.getMouseY();
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     int tooltipTopX = extendedGraphics.getTooltipTopXPosition();
     int tooltipTopY = extendedGraphics.getTooltipTopYPosition();
 

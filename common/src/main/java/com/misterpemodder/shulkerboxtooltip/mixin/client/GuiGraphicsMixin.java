@@ -14,10 +14,6 @@ public abstract class GuiGraphicsMixin implements GuiGraphicsExtensions {
   private int shulkerBoxTooltip$tooltipTopX = 0;
   @Unique
   private int shulkerBoxTooltip$tooltipTopY = 0;
-  @Unique
-  private int shulkerBoxTooltip$mouseX = 0;
-  @Unique
-  private int shulkerBoxTooltip$mouseY = 0;
 
   @Intrinsic
   public void setTooltipTopXPosition(int topX) {
@@ -39,30 +35,6 @@ public abstract class GuiGraphicsMixin implements GuiGraphicsExtensions {
   @Intrinsic
   public int getTooltipTopYPosition() {
     return this.shulkerBoxTooltip$tooltipTopY;
-  }
-
-  @Override
-  @Intrinsic
-  public void setMouseX(int mouseX) {
-    this.shulkerBoxTooltip$mouseX = mouseX;
-  }
-
-  @Override
-  @Intrinsic
-  public int getMouseX() {
-    return this.shulkerBoxTooltip$mouseX;
-  }
-
-  @Override
-  @Intrinsic
-  public void setMouseY(int mouseY) {
-    this.shulkerBoxTooltip$mouseY = mouseY;
-  }
-
-  @Override
-  @Intrinsic
-  public int getMouseY() {
-    return this.shulkerBoxTooltip$mouseY;
   }
 
   @Accessor

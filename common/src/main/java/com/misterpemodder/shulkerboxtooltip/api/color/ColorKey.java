@@ -5,6 +5,7 @@ import com.misterpemodder.shulkerboxtooltip.impl.color.ColorKeyImpl;
 import com.misterpemodder.shulkerboxtooltip.impl.util.ShulkerBoxTooltipUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -260,7 +261,7 @@ public interface ColorKey {
   }
 
   private static ColorKey ofDye(DyeColor dye) {
-    var color = dye.getTextureDiffuseColor();
+    int color = CommonColors.TEXTURE_TINT_COLORS.pick(dye);
     var clamped = new float[] {Math.max(0.15f, ((color >> 16) & 0xff) / 255f), Math.max(0.15f,
         ((color >> 8) & 0xff) / 255f), Math.max(0.15f, (color & 0xff) / 255f)};
     return new ColorKeyImpl(Arrays.copyOf(clamped, 3), clamped);
