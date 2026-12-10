@@ -7,18 +7,21 @@ import com.misterpemodder.shulkerboxtooltip.api.config.PreviewConfiguration;
 import com.misterpemodder.shulkerboxtooltip.api.provider.EmptyPreviewProvider;
 import com.misterpemodder.shulkerboxtooltip.api.provider.PreviewProvider;
 import com.misterpemodder.shulkerboxtooltip.api.renderer.PreviewRenderer;
-import com.misterpemodder.shulkerboxtooltip.impl.hook.GuiGraphicsExtensions;
 import com.misterpemodder.shulkerboxtooltip.impl.util.MergedItemStack;
 import com.misterpemodder.shulkerboxtooltip.impl.util.ShulkerBoxTooltipUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -199,8 +202,14 @@ public abstract class BasePreviewRenderer implements PreviewRenderer {
     if (stack.isEmpty())
       return;
 
-    GuiGraphicsExtensions.renderTooltipImmediate(graphics,
-        () -> graphics.setTooltipForNextFrame(font, stack, mouseX, mouseY));
+    List<ClientTooltipComponent> components = Screen.getTooltipFromItem(Minecraft.getInstance(), stack).stream().map(
+        Component::getVisualOrderText).map(ClientTooltipComponent::create).collect(Util.toMutableList());
+    stack.getTooltipImage().ifPresent(
+        image -> components.add(components.isEmpty() ? 0 : 1, ClientTooltipComponent.create(image)));
+    Identifier style = stack.get(DataComponents.TOOLTIP_STYLE);
+    int linesBeforeExtraSpace = 1;
+    ClientTooltipPositioner positioner = DefaultTooltipPositioner.INSTANCE;
+    graphics.tooltip(font, components, mouseX, mouseY, positioner, style, linesBeforeExtraSpace);
   }
 
   protected void drawSelectedItemTooltip(int viewportWidth, GuiGraphicsExtractor graphics, Font font, int tooltipTopX,

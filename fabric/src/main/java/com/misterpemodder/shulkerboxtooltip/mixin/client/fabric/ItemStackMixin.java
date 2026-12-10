@@ -21,6 +21,7 @@ import java.util.Optional;
 
 @Mixin(ItemStack.class)
 public class ItemStackMixin {
+  // FIXME: check fabric APIs for registering custom tooltip data
   @Inject(at = @At("HEAD"), method = "getTooltipImage()Ljava/util/Optional;", cancellable = true)
   private void onGetTooltipData(CallbackInfoReturnable<Optional<TooltipComponent>> cir) {
     PreviewContext context = PreviewContext.builder((ItemStack) (Object) this).withOwner(
@@ -31,6 +32,7 @@ public class ItemStackMixin {
       cir.setReturnValue(Optional.of(new PreviewTooltipComponent(provider, context)));
   }
 
+  // FIXME: check fabric APIs for modifying tooltips
   @Inject(at = @At("RETURN"), method =
       "getTooltipLines(Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/entity/player/Player;"
       + "Lnet/minecraft/world/item/TooltipFlag;)Ljava/util/List;")

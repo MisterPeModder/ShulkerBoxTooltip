@@ -4,18 +4,19 @@
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "client": [
-    "client.AbstractContainerScreenMixin",
+    "client.AbstractWidgetTooltipAccessor",
     "client.BundleMouseActionsMixin",
-    "client.GuiGraphicsMixin",
+    "client.GuiGraphicsExtractorAccessor",
     "client.ItemContainerContentsMixin",
     "client.ItemStackMixin",
     "client.KeyboardHandlerMixin",
-    "client.ScreenMixin"
+    "client.ScreenMixin",
+    "client.SlotWidgetMixin"
   ],
   "mixins": [
     "LecternBlockEntityAccessor",
-    "PlayerEnderChestContainerMixin",
-    "PlayerEnderChestContainerHookMixin"
+    "PlayerEnderChestContainerHookMixin",
+    "PlayerEnderChestContainerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

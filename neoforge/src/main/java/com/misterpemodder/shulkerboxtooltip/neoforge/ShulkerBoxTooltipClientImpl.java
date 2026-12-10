@@ -7,7 +7,6 @@ import com.misterpemodder.shulkerboxtooltip.api.ShulkerBoxTooltipApi;
 import com.misterpemodder.shulkerboxtooltip.api.provider.PreviewProvider;
 import com.misterpemodder.shulkerboxtooltip.impl.config.ConfigurationHandler;
 import com.misterpemodder.shulkerboxtooltip.impl.config.gui.ConfigScreen;
-import com.misterpemodder.shulkerboxtooltip.impl.hook.GuiGraphicsExtensions;
 import com.misterpemodder.shulkerboxtooltip.impl.tooltip.PreviewClientTooltipComponent;
 import com.misterpemodder.shulkerboxtooltip.impl.tooltip.PreviewTooltipComponent;
 import com.mojang.datafixers.util.Either;
@@ -41,13 +40,6 @@ public final class ShulkerBoxTooltipClientImpl extends ShulkerBoxTooltipClient {
   public static void onRegisterTooltipComponentFactories(RegisterClientTooltipComponentFactoriesEvent event) {
     // PreviewTooltipComponent -> PreviewClientTooltipComponent conversion
     event.register(PreviewTooltipComponent.class, PreviewClientTooltipComponent::new);
-  }
-
-  @SubscribeEvent
-  private static void onRenderTooltipTexture(RenderTooltipEvent.Texture event) {
-    var extendedGraphics = (GuiGraphicsExtensions) event.getGraphics();
-    extendedGraphics.setTooltipTopXPosition(event.getX());
-    extendedGraphics.setTooltipTopYPosition(event.getY());
   }
 
   @SubscribeEvent

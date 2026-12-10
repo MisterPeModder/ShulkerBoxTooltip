@@ -6,17 +6,21 @@ import com.misterpemodder.shulkerboxtooltip.api.ShulkerBoxTooltipApi;
 import com.misterpemodder.shulkerboxtooltip.api.provider.PreviewProvider;
 import com.misterpemodder.shulkerboxtooltip.api.renderer.PreviewRenderer;
 import com.misterpemodder.shulkerboxtooltip.impl.config.Configuration.PreviewPosition;
-import com.misterpemodder.shulkerboxtooltip.impl.hook.GuiGraphicsExtensions;
 import com.misterpemodder.shulkerboxtooltip.impl.renderer.RenderContextImpl;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class PreviewClientTooltipComponent implements ClientTooltipComponent {
+  private final PreviewTooltipComponent data;
   private final PreviewRenderer renderer;
 
   public PreviewClientTooltipComponent(PreviewTooltipComponent data) {
+    this.data = data;
     PreviewRenderer renderer = data.provider().getRenderer();
 
     if (renderer == null)
@@ -43,14 +47,26 @@ public class PreviewClientTooltipComponent implements ClientTooltipComponent {
     return 0;
   }
 
+  public PreviewTooltipComponent getData() {
+    return this.data;
+  }
+
+  public static @Nullable PreviewTooltipComponent findPreviewData(List<ClientTooltipComponent> components) {
+    for (var component : components) {
+      if (component instanceof PreviewClientTooltipComponent previewClientComponent) {
+        return previewClientComponent.getData();
+      }
+    }
+    return null;
+  }
+
   @Override
   public void extractImage(@NotNull Font font, int x, int y, int totalWidth, int totalHeight,
       @NotNull GuiGraphicsExtractor graphics) {
-    var extendedGraphics = (GuiGraphicsExtensions) graphics;
     int mouseX = graphics.mouseX();
     int mouseY = graphics.mouseY();
-    int tooltipTopX = extendedGraphics.getTooltipTopXPosition();
-    int tooltipTopY = extendedGraphics.getTooltipTopYPosition();
+    int tooltipTopX = this.data.getTopX();
+    int tooltipTopY = this.data.getTopY();
 
     PreviewPosition position = ShulkerBoxTooltip.config.preview.position;
     boolean autoPosition = position == PreviewPosition.OUTSIDE;
@@ -58,8 +74,8 @@ public class PreviewClientTooltipComponent implements ClientTooltipComponent {
     int screenHeight = graphics.guiHeight();
     int screenWidth = graphics.guiWidth();
 
-    if (tooltipTopY == Integer.MIN_VALUE)
-      // Fall back to "inside" if the tooltip Y position was not captured
+    if (tooltipTopX == Integer.MIN_VALUE || tooltipTopY == Integer.MIN_VALUE)
+      // Fall back to "inside" if the tooltip position was not captured
       position = PreviewPosition.INSIDE;
 
     if (position == PreviewPosition.OUTSIDE) {
@@ -103,7 +119,7 @@ public class PreviewClientTooltipComponent implements ClientTooltipComponent {
             x = Math.max(tooltipTopX - previewWidth - sideGap, 0);
 
           y = tooltipTopY + (totalHeight - viewportHeight) / 2;
-          y = Math.min(Math.max(y, 0), screenHeight - viewportHeight);
+          y = Math.clamp(y, 0, screenHeight - viewportHeight);
 
           totalWidth = previewWidth;
           tooltipTopX = x;

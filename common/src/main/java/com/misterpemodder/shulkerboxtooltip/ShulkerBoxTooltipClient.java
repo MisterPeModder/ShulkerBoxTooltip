@@ -200,6 +200,10 @@ public class ShulkerBoxTooltipClient {
     return lockPreviewKeyPressed;
   }
 
+  public static boolean isLockKeyHintsEnabled() {
+    return lockKeyHintsEnabled;
+  }
+
   public static void setLockKeyHintsEnabled(boolean value) {
     lockKeyHintsEnabled = value;
   }
