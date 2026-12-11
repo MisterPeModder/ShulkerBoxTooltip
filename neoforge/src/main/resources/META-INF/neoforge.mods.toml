@@ -1,7 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 issueTrackerURL = "https://github.com/MisterPeModder/ShulkerBoxTooltip/issues"
-displayURL = "https://www.curseforge.com/minecraft/mc-mods/shulkerboxtooltip/"
 license = "MIT"
 
 [[mods]]
@@ -10,7 +9,9 @@ version = "${version}"
 displayName = "ShulkerBoxTooltip"
 authors = "MisterPeModder"
 description = "What's in my shulker box?"
-logoFile = "icon.png"
+iconFile = "icon.png"
+bannerFile = "banner.png"
+modUrl = "https://modrinth.com/mod/shulkerboxtooltip"
 
 [[mixins]]
 config = "shulkerboxtooltip-common.mixins.json"
