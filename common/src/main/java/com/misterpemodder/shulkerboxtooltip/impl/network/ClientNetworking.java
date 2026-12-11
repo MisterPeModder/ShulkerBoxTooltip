@@ -31,7 +31,7 @@ public class ClientNetworking {
 
   /**
    * Corresponds to Fabric's <code>ClientPlayConnectionEvents.JOIN</code> and
-   * Forge's <code>ClientPlayerNetworkEvent.LoggedInEvent</code> events.
+   * NeoForge's <code>ClientPlayerNetworkEvent.LoggingIn</code> events.
    */
   @Environment(EnvType.CLIENT)
   public static void onJoinServer(Minecraft client) {

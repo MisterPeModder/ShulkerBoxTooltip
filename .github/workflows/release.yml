@@ -55,7 +55,6 @@ jobs:
         token: ${{ secrets.GH_RELEASE_TOKEN }}
         files: |
           fabric/build/libs/*
-          forge/build/libs/*
           neoforge/build/libs/*
       env:
         GITHUB_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
