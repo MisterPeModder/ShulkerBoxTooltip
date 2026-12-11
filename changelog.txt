@@ -1,3 +1,9 @@
+5.4.4+26.4:
+- Update to Minecraft 26.4
+- Fixed overlapping tooltips in creative inventory screen when locking
+preview (#213)
+
+====================================================================================================
 5.4.3+26.3:
 - Updated Simplified Chinese localization by Q2297045667 (#265)
 - Fixed freezes when moving or sorting items inside Ender Chest with server integration enabled (#264)
