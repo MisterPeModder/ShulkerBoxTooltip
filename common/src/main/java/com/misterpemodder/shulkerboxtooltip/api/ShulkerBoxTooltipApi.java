@@ -39,15 +39,6 @@ import javax.annotation.Nullable;
  * }</pre>
  *
  * <p>
- * Registering a plugin (on Forge):
- * </p>
- * <pre>{@code
- * FMLJavaModLoadingContext context = // get instance from your mod's constructor
- * context.registerExtensionPoint(ShulkerBoxTooltipPlugin.class,
- *     () -> new ShulkerBoxTooltipPlugin(MyModShulkerBoxTooltipPlugin::new));
- * }</pre>
- *
- * <p>
  * Registering a plugin (on Fabric):
  * Inside the fabric.mod.json file, add:
  * </p>

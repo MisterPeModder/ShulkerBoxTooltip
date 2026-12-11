@@ -36,7 +36,7 @@ public abstract sealed class EnvironmentUtil permits ClientEnvironmentUtil, Serv
   public abstract Class<? extends Configuration> getConfigurationClass();
 
   /**
-   * @return Whether the current environment type (or Dist in forge terms) is the client.
+   * @return Whether the current environment type (or Dist in NeoForge terms) is the client.
    */
   @ExpectPlatform
   @Contract(value = "-> _", pure = true)

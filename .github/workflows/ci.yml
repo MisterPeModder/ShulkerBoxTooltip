@@ -3,10 +3,10 @@ name: CI
 on:
   push:
     branches:
-    - '26.3.x'
+    - '26.4.x'
   pull_request:
     branches:
-    - '26.3.x'
+    - '26.4.x'
 
 jobs:
   build:
@@ -37,12 +37,6 @@ jobs:
       with:
         name: fabric-artifacts
         path: fabric/build/libs/
-
-    - name: Upload Forge Artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        name: forge-artifacts
-        path: forge/build/libs/
 
     - name: Upload NeoForge Artifacts
       uses: actions/upload-artifact@v7

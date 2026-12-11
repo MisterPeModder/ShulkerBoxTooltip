@@ -6,6 +6,7 @@ pluginManagement {
             url = uri("https://maven.fabricmc.net/")
         }
         maven {
+            // Required by Architectury Loom's own dependencies, even without a Forge module
             name = "Forge"
             url = uri("https://maven.minecraftforge.net/")
         }
@@ -20,7 +21,6 @@ pluginManagement {
 
 include("common")
 include("fabric")
-//include("forge")
 include("neoforge")
 
 rootProject.name = "ShulkerBoxTooltip"

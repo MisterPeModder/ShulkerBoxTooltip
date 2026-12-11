@@ -18,7 +18,6 @@ This mod allows you to see a preview window of a shulker box contents when hover
 ### List of artifacts
 - **com.misterpemodder:shulkerboxtooltip-common**: Platform-agnostic API
 - **com.misterpemodder:shulkerboxtooltip-fabric**: Fabric Implementation
-- **com.misterpemodder:shulkerboxtooltip-forge**: Forge-specific API + Implementation
 - **com.misterpemodder:shulkerboxtooltip-neoforge**: NeoForge-specific API + Implementation
 
 ### Declaring the dependency (Fabric Loom/Architectury Loom)
@@ -28,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    // Change to 'shulkerboxtooltip-forge', 'shulkerboxtooltip-neoforge', or 'shulkerboxtooltip-common' depending on the artifact
+    // Change to 'shulkerboxtooltip-neoforge' or 'shulkerboxtooltip-common' depending on the artifact
     implementation("com.misterpemodder:shulkerboxtooltip-fabric:VERSION") { transitive false }
 }
 ```
@@ -48,13 +47,6 @@ On Fabric, add your plugin class as an entry point of type `"shulkerboxtooltip"`
 On NeoForge, register your plugin by adding an extension point in your mod's initialization code:
 ```java
 ModLoadingContext.get().registerExtensionPoint(ShulkerBoxTooltipPlugin.class,
-    () -> new ShulkerBoxTooltipPlugin(MyModShulkerBoxTooltipPlugin::new));
-```
-
-On Forge, register your plugin by adding an extension point in your mod's initialization code:
-```java
-FMLJavaModLoadingContext context = /* get instance from your mod's constructor */
-context.registerExtensionPoint(ShulkerBoxTooltipPlugin.class,
     () -> new ShulkerBoxTooltipPlugin(MyModShulkerBoxTooltipPlugin::new));
 ```
 
