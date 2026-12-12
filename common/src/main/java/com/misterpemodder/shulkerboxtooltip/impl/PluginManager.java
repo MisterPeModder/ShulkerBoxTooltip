@@ -3,6 +3,7 @@ package com.misterpemodder.shulkerboxtooltip.impl;
 import com.misterpemodder.shulkerboxtooltip.ShulkerBoxTooltip;
 import com.misterpemodder.shulkerboxtooltip.api.ShulkerBoxTooltipApi;
 import com.misterpemodder.shulkerboxtooltip.impl.color.ColorRegistryImpl;
+import com.misterpemodder.shulkerboxtooltip.impl.config.ConfigurationHandler;
 import com.misterpemodder.shulkerboxtooltip.impl.provider.PreviewProviderRegistryImpl;
 import com.misterpemodder.shulkerboxtooltip.impl.util.EnvironmentUtil;
 import com.misterpemodder.shulkerboxtooltip.impl.util.NamedLogger;
@@ -84,6 +85,13 @@ public final class PluginManager {
 
     colorsLoaded.set(true);
     ShulkerBoxTooltip.configTree.reload(EnvironmentUtil.getInstance().makeConfiguration());
+
+    // Persist the config now that the full color registry is known. This creates
+    // the config file if it does not exist yet and fills in plugin colors in a
+    // file created on a fresh install before colors were loaded.
+    if (ShulkerBoxTooltip.savedConfig != null) {
+      ConfigurationHandler.saveToFile(ShulkerBoxTooltip.savedConfig);
+    }
   }
 
   @Environment(EnvType.CLIENT)
