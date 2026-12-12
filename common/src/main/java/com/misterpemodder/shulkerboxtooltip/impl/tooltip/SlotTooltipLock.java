@@ -35,6 +35,20 @@ public final class SlotTooltipLock {
     return this.lockedWidget == widget;
   }
 
+  public boolean isActive() {
+    return this.lockedWidget != null;
+  }
+
+  private boolean renderingLockedTooltip = false;
+
+  public boolean isRenderingLockedTooltip() {
+    return this.renderingLockedTooltip;
+  }
+
+  public void setRenderingLockedTooltip(boolean renderingLockedTooltip) {
+    this.renderingLockedTooltip = renderingLockedTooltip;
+  }
+
   public boolean update(SlotWidget widget, @Nullable Tooltip tooltip, int mouseX, int mouseY) {
     if (!ShulkerBoxTooltipClient.isLockPreviewKeyPressed()) {
       this.reset();
