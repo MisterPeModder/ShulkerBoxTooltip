@@ -48,8 +48,10 @@ public final class ShulkerBoxTooltipConfigSerializer {
       // attempt to write the config file anyway
     }
 
-    // do not save the config to disk if it is not fully loaded.
-    if (EnvironmentUtil.isClient() && !PluginManager.areColorsLoaded()) {
+    // Do not overwrite an existing config file before plugin colors are loaded,
+    // as that would drop saved color values. Still create the file on a fresh
+    // install so users can find and edit it; it is rewritten once colors load.
+    if (EnvironmentUtil.isClient() && !PluginManager.areColorsLoaded() && Files.exists(configPath)) {
       ShulkerBoxTooltip.LOGGER.debug("Configuration is not fully loaded, not saving");
       return;
     }
