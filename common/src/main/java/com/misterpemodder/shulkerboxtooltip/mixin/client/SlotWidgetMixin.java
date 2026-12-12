@@ -44,9 +44,19 @@ public abstract class SlotWidgetMixin extends AbstractWidget {
     if (lock.update(instance, tooltip, graphics.mouseX(), graphics.mouseY())) {
       // Only the first tooltip submitted during a frame is kept, so widgets drawn before this slot
       // (e.g. creative tabs) would otherwise take precedence over the locked preview.
-      if (lock.isLockedBy(instance))
+      boolean lockedByThis = lock.isLockedBy(instance);
+      if (lockedByThis)
         ((GuiGraphicsExtractorAccessor) graphics).setDeferredTooltip(null);
-      original.call(instance, graphics);
+      if (lockedByThis) {
+        lock.setRenderingLockedTooltip(true);
+        try {
+          original.call(instance, graphics);
+        } finally {
+          lock.setRenderingLockedTooltip(false);
+        }
+      } else {
+        original.call(instance, graphics);
+      }
     }
   }
 }
