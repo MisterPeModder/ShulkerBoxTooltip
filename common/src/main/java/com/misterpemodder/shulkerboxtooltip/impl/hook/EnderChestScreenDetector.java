@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.TagValueOutput;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Detects when the player closes an ender chest screen and captures the contents
@@ -48,6 +49,22 @@ public final class EnderChestScreenDetector {
     ListTag nbtInventory = this.captureFromMenu(containerScreen.getMenu(), mc.player.registryAccess());
 
     EnderChestCache.INSTANCE.putItems(nbtInventory);
+  }
+
+  /**
+   * Returns the container backing the ender chest screen that is currently open,
+   * or {@code null} if no ender chest screen is open.
+   */
+  @Nullable
+  public Container getOpenEnderChestContainer() {
+    Minecraft mc = Minecraft.getInstance();
+
+    if (!(mc.gui.screen() instanceof AbstractContainerScreen<?> containerScreen))
+      return null;
+    if (!this.isEnderChestScreen(containerScreen))
+      return null;
+
+    return containerScreen.getMenu().slots.getFirst().container;
   }
 
   /**
