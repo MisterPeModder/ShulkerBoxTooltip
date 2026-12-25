@@ -46,7 +46,7 @@
   "depends": {
     "fabric-api": "*",
     "fabricloader": ">=0.16.0",
-    "minecraft": ">=26.3"
+    "minecraft": ">=26.4"
   },
   "entrypoints": {
     "main": [
