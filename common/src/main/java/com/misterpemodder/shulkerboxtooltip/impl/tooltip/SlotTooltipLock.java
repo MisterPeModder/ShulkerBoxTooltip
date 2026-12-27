@@ -50,9 +50,6 @@ public final class SlotTooltipLock {
       this.lockedWidget = widget;
       this.mouseLockX = mouseX;
       this.mouseLockY = mouseY;
-      boolean keyboardNavigation =
-          Minecraft.getInstance().getLastInputType().isKeyboard() && widget.isFocused() && !widget.isHovered();
-      this.lockArea = keyboardNavigation ? widget.getRectangle() : null;
     }
 
     if (this.lockedWidget == null)
@@ -69,8 +66,11 @@ public final class SlotTooltipLock {
     }
 
     if (component != null) {
+      if (Minecraft.getInstance().getLastInputType().isKeyboard())
+        this.lockArea = widget.getRectangle();
       if (this.lockArea != null)
-        component.lockToKeyboardRect(this.lockArea);
+        // Always use KB coords once set to avoid the tooltip snapping to wherever the mouse is when alternating input methods
+        component.lockToKeyboardRect(widget.getRectangle());
       else
         component.lockToMouse(this.mouseLockX, this.mouseLockY);
       this.lockedComponent = component;
