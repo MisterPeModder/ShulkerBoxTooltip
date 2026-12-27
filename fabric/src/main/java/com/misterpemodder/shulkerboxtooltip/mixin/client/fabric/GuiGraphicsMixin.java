@@ -14,7 +14,7 @@ public abstract class GuiGraphicsMixin {
 
   @WrapOperation(at = @At(value = "INVOKE", target =
       "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;"
-      + "positionTooltip(IIIIII)Lorg/joml/Vector2ic;"), method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V", require = 0)
+      + "positionTooltip(IIIIII)Lorg/joml/Vector2ic;"), method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V", require = 0)
   private Vector2ic captureTooltipYPosition(ClientTooltipPositioner positioner, int guiWidth, int guiHeight, int x,
       int y, int totalWidth, int totalHeight, Operation<Vector2ic> original) {
     Vector2ic result = original.call(positioner, guiWidth, guiHeight, x, y, totalWidth, totalHeight);
