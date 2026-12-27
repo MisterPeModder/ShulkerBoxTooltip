@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "de.nicohanke.emptyshulkerpreview.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BasePreviewRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
