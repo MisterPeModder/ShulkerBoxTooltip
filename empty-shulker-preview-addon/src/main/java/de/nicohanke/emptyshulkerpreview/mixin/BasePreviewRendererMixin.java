@@ -4,7 +4,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.client.gui.GuiGraphics;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +24,7 @@ public abstract class BasePreviewRendererMixin {
         boolean isShulker = stack.getItem() instanceof BlockItem blockItem
             && blockItem.getBlock() instanceof ShulkerBoxBlock;
 
-        CustomData blockData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+        TypedEntityData<?> blockData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         boolean hasBlockItems = blockData != null
             && !blockData.getUnsafe().getList("Items", Tag.TAG_COMPOUND).isEmpty();
 
