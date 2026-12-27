@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "empty_shulker_preview",
+  "version": "${version}",
+  "name": "Empty Shulker Preview",
+  "description": "Renders empty shulker boxes at half size in Shulker Box Tooltip previews.",
+  "environment": "client",
+  "mixins": ["empty_shulker_preview.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "shulkerboxtooltip": "*"
+  }
+}
