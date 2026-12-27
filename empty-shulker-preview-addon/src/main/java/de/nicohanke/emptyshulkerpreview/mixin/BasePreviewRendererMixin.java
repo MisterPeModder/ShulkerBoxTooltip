@@ -1,7 +1,6 @@
 package de.nicohanke.emptyshulkerpreview.mixin;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TypedEntityData;
@@ -26,7 +25,7 @@ public abstract class BasePreviewRendererMixin {
 
         TypedEntityData<?> blockData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         boolean hasBlockItems = blockData != null
-            && !blockData.getUnsafe().getList("Items", Tag.TAG_COMPOUND).isEmpty();
+            && !blockData.getUnsafe().getList("Items").isEmpty();
 
         var contents = stack.get(DataComponents.CONTAINER);
         boolean hasContainerItems = contents != null
