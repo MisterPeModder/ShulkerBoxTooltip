@@ -5,7 +5,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.client.gui.GuiGraphics;
-import org.joml.Matrix3x2f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -29,7 +28,7 @@ public abstract class BasePreviewRendererMixin {
             var pose = graphics.pose();
             pose.pushMatrix();
             pose.translate(x + 8.0F, y + 8.0F);
-            pose.scale(new Matrix3x2f().scaling(0.5F));
+            pose.scale(0.5F);
             pose.translate(-(x + 8.0F), -(y + 8.0F));
             graphics.renderItem(stack, x, y);
             pose.popMatrix();
