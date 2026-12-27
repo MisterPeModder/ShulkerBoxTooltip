@@ -128,8 +128,9 @@ public class PreviewClientTooltipComponent implements ClientTooltipComponent {
       }
     }
 
-    this.renderer.draw(
-        new RenderContextImpl(x, y, totalWidth, viewportHeight, graphics, font, mouseX, mouseY, tooltipTopX,
-            tooltipTopY));
+    var renderContext = new RenderContextImpl(x, y, totalWidth, viewportHeight, graphics, font, mouseX, mouseY,
+        tooltipTopX, tooltipTopY);
+    SlotTooltipLock.getInstance().updateRenderedArea(this.data, renderContext);
+    this.renderer.draw(renderContext);
   }
 }

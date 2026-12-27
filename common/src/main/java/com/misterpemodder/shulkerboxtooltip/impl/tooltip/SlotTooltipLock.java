@@ -3,6 +3,7 @@ package com.misterpemodder.shulkerboxtooltip.impl.tooltip;
 import com.misterpemodder.shulkerboxtooltip.ShulkerBoxTooltipClient;
 import com.misterpemodder.shulkerboxtooltip.api.PreviewContext;
 import com.misterpemodder.shulkerboxtooltip.api.ShulkerBoxTooltipApi;
+import com.misterpemodder.shulkerboxtooltip.api.renderer.RenderContext;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,7 @@ public final class SlotTooltipLock {
   private int mouseLockX = Integer.MIN_VALUE;
   private int mouseLockY = Integer.MIN_VALUE;
   private @Nullable ScreenRectangle lockArea = null;
+  private @Nullable ScreenRectangle renderedArea = null;
 
   private SlotTooltipLock() {
   }
@@ -87,6 +89,20 @@ public final class SlotTooltipLock {
     this.mouseLockX = Integer.MIN_VALUE;
     this.mouseLockY = Integer.MIN_VALUE;
     this.lockArea = null;
+    this.renderedArea = null;
+  }
+
+
+  public void updateRenderedArea(PreviewTooltipComponent component, RenderContext context) {
+    if (component == this.lockedComponent)
+      this.renderedArea = new ScreenRectangle(context.x(), context.y(), context.viewportWidth(),
+          context.viewportHeight());
+  }
+
+  public boolean isPosInsideLockedPreview(double x, double y) {
+    return this.lockedWidget != null && this.renderedArea != null //
+           && x >= this.renderedArea.left() && x < this.renderedArea.right() //
+           && y >= this.renderedArea.top() && y < this.renderedArea.bottom();
   }
 
   private static @Nullable PreviewTooltipComponent getPreviewComponent(@Nullable Tooltip tooltip) {
